@@ -39,11 +39,16 @@ export const list = cache(
 export const addNewDeveloperTask = async (
   devId: number,
   taskData: NewTask,
+  sgTicketData?: {
+    assignedSgTicketId: string | null;
+    assignedSgTicketUrl: string | null;
+  },
 ): Promise<PendingTasks> => {
   try {
     return await prisma.pendingTasks.create({
       data: {
         ...taskData,
+        ...sgTicketData,
         developerId: devId,
       },
     });

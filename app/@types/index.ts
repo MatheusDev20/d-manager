@@ -11,6 +11,8 @@ type PendingTask = {
   customer: string | null;
   deadline: string | null;
   developerId: number;
+  assignedSgTicketId?: string | null;
+  assignedSgTicketUrl?: string | null;
 };
 
 export type TaskStatus = "Pending" | "Completed";
@@ -22,6 +24,8 @@ export type Developer = {
   picture: string;
   status: string;
   tasks: PendingTask[];
+  zendeskUserId: string;
+  sgTickets?: any[];
 };
 
 export type Daily = {

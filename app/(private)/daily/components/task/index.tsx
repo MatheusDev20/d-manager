@@ -213,6 +213,18 @@ export const DeveloperTasks = ({
                           value={task.deadline}
                         />
                       )}
+                      <div>
+                        {task.assignedSgTicketUrl && !editMode && (
+                          <a
+                            className="underline text-blue-300 hover:text-blue-400"
+                            href={task.assignedSgTicketUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            #{task.assignedSgTicketId}
+                          </a>
+                        )}
+                      </div>
 
                       {/* Something changed at all?  */}
                       {editMode &&

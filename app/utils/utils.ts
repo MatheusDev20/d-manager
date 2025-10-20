@@ -57,3 +57,7 @@ export const getDateObj = (dt: string) => {
 
   return date;
 };
+
+export function toWebUrl(apiUrl: string): string {
+  return apiUrl.replace("/api/v2", "").replace(".json", "");
+}

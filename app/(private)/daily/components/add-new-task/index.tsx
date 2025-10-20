@@ -23,6 +23,14 @@ type Props = {
   developer: Developer;
 };
 
+type Form = {
+  customer: string;
+  priority: string;
+  description: string;
+  deadline: string;
+  assignedSgTicket?: string;
+};
+
 export const NewPendecy = ({ isOpen, closeDialog, developer }: Props) => {
   return (
     <Dialog onOpenChange={closeDialog} open={isOpen}>
@@ -43,12 +51,6 @@ export const NewPendecy = ({ isOpen, closeDialog, developer }: Props) => {
   );
 };
 
-type Form = {
-  customer: string;
-  priority: string;
-  description: string;
-  deadline: string;
-};
 const PendencyForm = ({
   dev,
   closeDialog,
@@ -62,11 +64,12 @@ const PendencyForm = ({
     customer: "",
     priority: "",
     deadline: "",
+    assignedSgTicket: "",
   });
 
-  const submitForm = async (devId: number, formState: Form) => {
+  const submitForm = async (dev: Developer, formState: Form) => {
     await createNewTaks({
-      devId,
+      dev: dev,
       formData: { ...formState, status: "Pending" },
     });
 
@@ -101,8 +104,18 @@ const PendencyForm = ({
     }));
   };
 
+  const sgAssignedTicketOptions = dev.sgTickets
+    ? dev.sgTickets?.map((ticket) => ({
+        value: `#${ticket.id} - ${ticket.subject}`,
+        label:
+          `#${ticket.id} - ${ticket.subject}`.length > 70
+            ? `#${ticket.id} - ${ticket.subject}`.substring(0, 50) + "..."
+            : `#${ticket.id} - ${ticket.subject}`,
+      }))
+    : [];
+
   return (
-    <form className="flex flex-col gap-8">
+    <form className="flex max-w-[100%] flex-col gap-8">
       <div>
         <label htmlFor="description" className="text-sm font-medium">
           Desenvolvedor
@@ -160,10 +173,25 @@ const PendencyForm = ({
           />
         </div>
       </div>
+      <div>
+        <label htmlFor="assignedSgTicket" className="text-sm font-medium">
+          Ticket do SG relacionado (Opcional)
+        </label>
+        <AppSelect
+          name="assignedSgTicket"
+          groupLabel="Tickets do SG"
+          placeholder="Tickets do SG"
+          onChange={(value: string) => {
+            setFormState({ ...formState, assignedSgTicket: value });
+          }}
+          options={sgAssignedTicketOptions}
+        />
+      </div>
+
       <Button
         onClick={(e) => {
           e.preventDefault();
-          submitForm(dev.id, formState);
+          submitForm(dev, formState);
         }}
         /* Customer is optional */
         disabled={Object.values({
