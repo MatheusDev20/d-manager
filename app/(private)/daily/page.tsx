@@ -38,7 +38,7 @@ export default function Page() {
   });
 
   if (isLoading) return <TableSkeleton />;
-
+  console.log("data", data);
   const handleTimerEnd = () => {
     setFinishedAfterCountdown(true);
   };

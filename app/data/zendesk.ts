@@ -6,6 +6,7 @@ type Params = {
   devZendeskUserId: string;
 };
 export const getTickets = async ({ devZendeskUserId }: Params) => {
+  if (!devZendeskUserId) return null;
   try {
     const { encodedToken } = getZendeskConfig();
     const response = await fetch(
