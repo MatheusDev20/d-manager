@@ -12,6 +12,7 @@
     "vercel-build": "prisma generate && prisma migrate deploy && next build",
     "lint": "next lint",
     "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seeds/seed-user.ts",
+    "db:seed:local": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seeds/seed-local.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
