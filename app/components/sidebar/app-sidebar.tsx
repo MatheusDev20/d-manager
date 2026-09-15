@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
-  Settings,
   UsersRound,
   Calendar,
-  ChartColumn,
+  CalendarClock,
+  GitPullRequest,
   LogOutIcon,
 } from "lucide-react";
 
@@ -18,15 +18,26 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/app/lib/shadcdn/components/ui/sidebar";
+import { Badge } from "@/app/lib/shadcdn/components/ui/badge";
 import { ORG } from "@/app/generated/prisma";
 import { logout } from "@/app/server/actions/auth";
 
 const items = [
   { title: "Calendário", url: "/", icon: Calendar },
   { title: "Time", url: "/team", icon: UsersRound },
-  { title: "Configurações", url: "/settings", icon: Settings },
-  { title: "Minhas Pendências", url: "/my-tasks", icon: Calendar, isNew: true },
-  { title: "Estatísticas", url: "/stats", icon: ChartColumn, isAlpha: true },
+  {
+    title: "Revisores de PR",
+    url: "/pr-reviewers",
+    icon: GitPullRequest,
+    isNew: true,
+  },
+  {
+    title: "Escala da Daily",
+    url: "/daily-schedule",
+    icon: CalendarClock,
+    isNew: true,
+  },
+  { title: "Minhas Pendências", url: "/my-tasks", icon: Calendar },
 ];
 
 type Props = { organization: ORG | null };
@@ -79,8 +90,11 @@ export function AppSidebar({ organization }: Props) {
                   >
                     <item.icon className="w-5 h-5" />
                     <span className="w-full">{item.title}</span>
-                    {/* {item.isAlpha && <Badge variant="destructive">Alpha</Badge>} */}
-                    {/* {item.isNew && <Badge variant="success">Novo</Badge>} */}
+                    {item.isNew && (
+                      <Badge variant="success" className="px-1.5 text-[10px]">
+                        new
+                      </Badge>
+                    )}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

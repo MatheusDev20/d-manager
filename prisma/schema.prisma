@@ -24,6 +24,7 @@ model Developer {
   status String
   tasks PendingTasks[]
   reviewerDays PrReviewerSchedule[]
+  dailyMonths DailyHostSchedule[]
   zendeskUserId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -91,4 +92,14 @@ model PrReviewerSchedule {
 
   @@unique([weekStart, weekday])
   @@index([weekStart])
+}
+
+model DailyHostSchedule {
+  @@map("daily_host_schedules")
+  id        String   @id @default(cuid())
+  month     DateTime @unique @db.Date
+  developer Developer @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  developerId Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

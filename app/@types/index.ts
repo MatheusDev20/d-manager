@@ -58,3 +58,12 @@ export type ReviewerDay = {
 
 /** weekday (1..5) -> developerId, ou null quando o dia está sem revisor. */
 export type WeekAssignments = Record<number, number | null>;
+
+export type DailyHostMonth = {
+  month: number;
+  developerId: number;
+  developer: Pick<Developer, "id" | "name" | "picture">;
+};
+
+/** mês (1..12) -> developerId, ou null quando o mês está sem responsável. */
+export type YearAssignments = Record<number, number | null>;
