@@ -49,3 +49,12 @@ export type StatsGeneralMetris = {
   data: any;
   calc: (dailys: Daily[]) => string;
 };
+
+export type ReviewerDay = {
+  weekday: number;
+  developerId: number;
+  developer: Pick<Developer, "id" | "name" | "picture">;
+};
+
+/** weekday (1..5) -> developerId, ou null quando o dia está sem revisor. */
+export type WeekAssignments = Record<number, number | null>;
